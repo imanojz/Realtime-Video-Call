@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Call</title>
+    <link rel="stylesheet" href="/css/stylee.css" />
+    <script src="/js/socket.io.js" defer></script>
+    <script src="/js/mainn.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+    </style>
+</head>
+
+<body>
+
+    <main id="mainParent" class="usernamePage">
+
+        <!-- Login Popup -->
+        <box class="center username">
+            <ss class="form">
+                <label for="username">Username</label>
+                <input id="username" type="text" autocomplete="username" placeholder="Enter Your Name..." />
+                <button type="submit" id="SubmitBTN">Login</button>
+            </ss>
+        </box>
+        <!-- Login Popup -->
+
+
+        <!-- Main Video Page -->
+        <box class="video">
+            <box class="videoCall">
+                <ul class="hd" id="ul">
+                    <!-- <li>
+                    <span class="U1">
+                        <img src="/images/phone.png" height="100%" width="100%"/>
+                    </span>
+                    <span class="U2"><u>Manoj</u></span>
+                </li> -->
+                </ul>
+                <bd>
+                    <box class="mp4 localBox">
+                        <video id="localVideo" autoplay playsinline height="100%" width="100%"></video>
+                    </box>
+                    <box class="mp4 remoteBox">
+                        <video id="remoteVideo" autoplay playsinline height="100%" width="100%"></video>
+                    </box>
+                </bd>
+                <ft class="dn BTNCallEnd">
+                    <!-- <butn class="Call-End-BTN">
+                    <img src="/images/phone-disconnect.png">
+                </butn> -->
+                    <box class="VC-Features">
+                        <box class="VC-Left">
+                            <box class="VC-icon" id="muteIcon">
+                                <i class="fas fa-microphone"></i>
+                            </box>
+                            <!--box  class="VC-icon" id="SpeakerIcon" style="color: #444444;">
+                            <i class="fas fa-volume-up"></i>
+							<audio id="remoteAudio"></audio>
+                        </box-->
+                            <box class="VC-icon" id="cameraIcon">
+                                <i class="fas fa-video"></i>
+                            </box>
+                        </box>
+                        <box class="VC-Right">
+                            <box class="VC-icon" id="EndCallIcon">
+                                <i class="fas fa-phone end-call-icon" style="rotate: 225deg; color: red;"></i>
+                            </box>
+                        </box>
+                    </box>
+                </ft>
+            </box>
+        </box>
+        <!-- Main Video Page -->
+
+
+        <!-- Incoming Call Popup -->
+        <box class="center calls">
+            <div class="call-popup" role="region" aria-label="Incoming call popup">
+                <div class="caller-name" aria-live="polite">John Doe is calling</div>
+                <div class="call-control" role="group" aria-label="Call control buttons">
+                    <button id="AnswerCall" class="call-button call" aria-label="Answer call" title="Answer call">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button id="CutCall" class="call-button cut" aria-label="End call" title="End call">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+            </div>
+        </box>
+        <!-- Incoming Call Popup -->
+
+
+        <!-- Call End Popup -->
+        <box class="center CallEnd">
+            <div class="popup" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="image-wrapper">
+                    <img src="https://png.pngtree.com/png-vector/20220628/ourmid/pngtree-user-profile-avatar-vector-admin-png-image_5289693.png"
+                        alt="Woman in blue scrubs holding door handle, smiling" width="160" height="160" />
+                </div>
+                <h2>Call Ended</h2>
+                <p class="description">The call has ended successfully.</p>
+                <p class="duration">Duration: 15:23</p>
+            </div>
+        </box>
+        <!-- Call End Popup -->
+
+
+        <!-- Call Calling Popup -->
+        <box class="center CallPop">
+            <div class="popup" role="alert" aria-live="polite" aria-atomic="true">
+                <div class="image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/9187/9187604.png"
+                        alt="Placeholder image for second user" width="160" height="160" />
+                </div>
+                <h2>Calling...</h2>
+                <p class="description CallingName">Calling the user, please wait.</p>
+            </div>
+        </box>
+        <!-- Call Calling Popup -->
+
+
+        <!-- End Call Popup show in 1st User -->
+        <box class="center CallDis">
+            <div id="callDisconnectedPopup" role="alertdialog" aria-modal="true" aria-labelledby="popupTitle"
+                aria-describedby="popupDesc">
+                <div class="popup-container">
+                    <div class="popup-icon" aria-hidden="true">
+                        <i class="fas fa-phone-slash"></i>
+                    </div>
+                    <h2 id="popupTitle" class="popup-title">Call Disconnected</h2>
+                    <p id="popupDesc" class="popup-desc">The other user has ended the call.</p>
+                    <button id="closePopupBtn" class="popup-close-btn" style="display: none;"
+                        aria-label="Close call disconnected popup">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </box>
+        <!-- End Call Popup show in 1st User -->
+    </main>
+
+</body>
+
+</html>
